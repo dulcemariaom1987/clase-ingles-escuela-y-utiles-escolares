@@ -1,0 +1,577 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:#f0f4ff;min-height:100vh;padding:0}
+.app{max-width:860px;margin:0 auto;padding:12px;font-family:'Segoe UI',system-ui,sans-serif}
+
+.hdr{background:#1a237e;border-radius:20px;padding:22px 20px 18px;text-align:center;margin-bottom:14px;position:relative;overflow:hidden}
+.hdr::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,0.03) 0,rgba(255,255,255,0.03) 1px,transparent 1px,transparent 12px)}
+.hdr-deco{font-size:26px;letter-spacing:10px;opacity:.8;margin-bottom:6px}
+.hdr h1{font-size:clamp(18px,4.5vw,32px);font-weight:900;color:#fff;line-height:1.2;text-shadow:2px 2px 0 rgba(0,0,0,.3)}
+.hdr h1 span{color:#FFD600}
+.hdr-sub{font-size:13px;color:rgba(255,255,255,.85);font-weight:700;margin-top:8px;background:rgba(255,255,255,.12);display:inline-block;padding:4px 18px;border-radius:20px}
+
+.nav{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin-bottom:14px}
+.nb{font-size:12px;font-weight:800;padding:7px 12px;border:none;border-radius:14px;cursor:pointer;color:#fff;transition:all .18s;box-shadow:0 3px 0 rgba(0,0,0,.25);letter-spacing:.3px}
+.nb:hover{transform:translateY(-2px)}
+.nb:active,.nb.on{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.2)}
+.c0{background:#3949AB}.c1{background:#00897B}.c2{background:#E53935}.c3{background:#FB8C00}.c4{background:#8E24AA}.c5{background:#039BE5}.c6{background:#43A047}.c7{background:#6D4C41}
+
+.sec{display:none;animation:fi .35s ease}
+.sec.on{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+.card{background:#fff;border-radius:18px;padding:18px;margin-bottom:12px;box-shadow:0 3px 16px rgba(0,0,0,.09)}
+.ctitle{font-size:18px;font-weight:900;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.shdr{background:#1a237e;color:#fff;border-radius:14px;padding:12px 18px;margin-bottom:12px;font-size:18px;font-weight:900;text-align:center;box-shadow:0 3px 10px rgba(26,35,126,.3)}
+
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.vc{border-radius:14px;padding:12px 8px;text-align:center;cursor:pointer;transition:transform .18s;border:3px solid transparent}
+.vc:hover{transform:scale(1.06)}
+.vc .em{font-size:34px;display:block;margin-bottom:5px}
+.vc .we{font-weight:900;font-size:16px;color:#1a237e}
+.vc .ws{font-size:11px;color:#555;margin-top:2px;font-weight:700}
+.vc .ph{font-size:10px;color:#888;font-style:italic;margin-top:1px}
+.spk{background:none;border:none;font-size:16px;cursor:pointer;margin-top:4px;transition:transform .18s;display:inline-block}
+.spk:hover{transform:scale(1.35)}
+
+.va{background:#E8EAF6;border-color:#3949AB}
+.vb{background:#E0F2F1;border-color:#00897B}
+.vc2{background:#FFEBEE;border-color:#E53935}
+.vd{background:#FFF3E0;border-color:#FB8C00}
+.ve{background:#F3E5F5;border-color:#8E24AA}
+.vf{background:#E3F2FD;border-color:#039BE5}
+.vg{background:#E8F5E9;border-color:#43A047}
+.vh{background:#EFEBE9;border-color:#6D4C41}
+
+.gbox{background:#fff;border-radius:18px;padding:18px;box-shadow:0 3px 16px rgba(0,0,0,.09)}
+.gtitle{font-size:20px;font-weight:900;text-align:center;margin-bottom:8px}
+.ginst{background:#E8EAF6;border-radius:10px;padding:10px 14px;font-size:13px;margin-bottom:12px;color:#1a237e;border-left:4px solid #3949AB;font-weight:600}
+.sbar{display:flex;justify-content:space-between;align-items:center;background:#FFD600;border-radius:10px;padding:7px 14px;margin-bottom:12px}
+.slbl{font-size:14px;font-weight:900;color:#1a237e}
+.sval{font-size:20px;font-weight:900;color:#1a237e}
+.btn{font-size:14px;font-weight:900;padding:9px 18px;border:none;border-radius:10px;cursor:pointer;transition:all .18s;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.2)}
+.bpri{background:#3949AB;color:#fff}.bgrn{background:#43A047;color:#fff}.borg{background:#FB8C00;color:#fff}.bpnk{background:#E53935;color:#fff}.bpur{background:#8E24AA;color:#fff}
+.ogrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+.obtn{background:#F5F5F5;border:3px solid #ddd;border-radius:12px;padding:11px 8px;font-size:14px;cursor:pointer;transition:all .18s;font-weight:800;text-align:center}
+.obtn:hover{border-color:#3949AB;background:#E8EAF6}
+.obtn.ok{background:#E8F5E9;border-color:#43A047;color:#1B5E20}
+.obtn.no{background:#FFEBEE;border-color:#E53935;color:#B71C1C}
+.qdsp{background:linear-gradient(135deg,#E8EAF6,#E3F2FD);border-radius:14px;padding:14px;text-align:center;margin-bottom:10px}
+.qem{font-size:58px;display:block;margin-bottom:6px}
+.qtxt{font-size:15px;font-weight:800;color:#1a237e}
+.fb{border-radius:10px;padding:10px 14px;text-align:center;font-size:15px;font-weight:900;margin-top:8px;display:none}
+.fb.on{display:block}
+.fb.ok{background:#E8F5E9;color:#1B5E20}
+.fb.no{background:#FFEBEE;color:#B71C1C}
+
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;max-width:520px;margin:0 auto}
+.mc{height:82px;border-radius:10px;cursor:pointer;position:relative;transform-style:preserve-3d;transition:transform .45s;border:3px solid #ddd}
+.mc.fl{transform:rotateY(180deg)}
+.mc.mt{border-color:#43A047;opacity:.65;pointer-events:none}
+.mf,.mb{position:absolute;width:100%;height:100%;display:flex;align-items:center;justify-content:center;border-radius:8px;backface-visibility:hidden}
+.mf{background:#3949AB;font-size:22px;color:#fff}
+.mb{background:#fff;transform:rotateY(180deg);font-size:12px;font-weight:900;text-align:center;padding:4px;color:#1a237e;flex-direction:column;gap:2px}
+.mb .mbe{font-size:20px}
+.mb .mbw{font-size:10px;font-weight:900;color:#3949AB}
+
+.sentarea{background:#E8EAF6;border-radius:12px;padding:12px;margin-bottom:10px;min-height:56px;display:flex;align-items:center;flex-wrap:wrap;gap:7px;font-size:15px;font-weight:800;color:#1a237e}
+.slot{display:inline-block;min-width:100px;height:34px;border-bottom:3px dashed #3949AB;text-align:center;line-height:34px;font-weight:900;font-size:14px;color:#3949AB;cursor:pointer;transition:all .18s;border-radius:4px;padding:0 8px}
+.slot.fl{background:#E8EAF6;border-bottom:3px solid #3949AB}
+.wbank{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.wchip{background:#3949AB;color:#fff;border:none;border-radius:8px;padding:7px 13px;font-weight:900;font-size:14px;cursor:pointer;transition:all .18s;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.wchip:hover{transform:translateY(-2px)}.wchip.used{opacity:.35;pointer-events:none}
+
+.fbrow{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.fbem{font-size:22px;min-width:30px}
+.fbhint{font-size:13px;font-weight:700;color:#555;flex:1;min-width:100px}
+.fbinp{font-size:15px;font-weight:900;border:3px solid #ddd;border-radius:8px;padding:5px 10px;width:140px;text-transform:uppercase;outline:none;transition:border-color .18s;color:#1a237e;background:#fff}
+.fbinp:focus{border-color:#3949AB}
+.fbinp.ok{border-color:#43A047;background:#E8F5E9;color:#1B5E20}
+.fbinp.no{border-color:#E53935;background:#FFEBEE;color:#B71C1C}
+
+.szones{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:10px}
+.sz{background:#F5F5F5;border:3px dashed #ddd;border-radius:12px;padding:10px;min-height:75px;transition:all .18s}
+.sz.dov{border-color:#3949AB;background:#E8EAF6}
+.sz h4{font-size:13px;font-weight:900;margin-bottom:6px}
+.szitems{display:flex;flex-wrap:wrap;gap:5px;min-height:36px}
+.sbank{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+.schip{color:#fff;border-radius:7px;padding:5px 11px;font-size:13px;font-weight:900;cursor:pointer;user-select:none;transition:transform .18s}
+.schip:hover{transform:scale(1.05)}
+.schip.sel{outline:3px solid #FFD600}
+
+.tbox{background:linear-gradient(135deg,#E8EAF6,#EDE7F6);border-radius:14px;padding:14px;margin-bottom:10px;border-left:5px solid #3949AB}
+.tbox h3{font-size:16px;font-weight:900;color:#3949AB;margin-bottom:7px}
+.tbl{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+.tbl th{background:#3949AB;color:#fff;padding:7px;text-align:center;font-weight:900;font-size:13px}
+.tbl td{padding:6px 8px;text-align:center;border-bottom:1px solid #eee}
+.tbl tr:nth-child(even){background:#F5F5F5}
+.tbl .en{color:#3949AB;font-weight:900;font-size:14px}
+.tbl .es{color:#555;font-size:12px}
+.tipbox{background:#FFF9C4;border:2px solid #F9A825;border-radius:10px;padding:9px 12px;font-size:13px;color:#6D4C41;margin-top:8px;font-weight:600}
+.agitem{display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;margin-bottom:5px;background:#F5F5F5;border-left:4px solid #3949AB}
+.agtime{font-size:13px;font-weight:900;color:#3949AB;min-width:58px}
+.agdesc{font-size:13px;font-weight:700;color:#333}
+.award{text-align:center;padding:18px;background:#E8EAF6;border-radius:14px}
+.abounce{font-size:54px;animation:bnc 1s infinite}
+@keyframes bnc{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.flx{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+.exrow{display:flex;align-items:center;gap:8px;margin:5px 0;flex-wrap:wrap}
+.exen{font-size:15px;font-weight:900;color:#3949AB;background:#E8EAF6;padding:3px 10px;border-radius:7px}
+.exes{font-size:13px;color:#555;font-weight:700}
+.exem{font-size:20px}
+@media(max-width:500px){.vgrid{grid-template-columns:repeat(2,1fr)}.mgrid{grid-template-columns:repeat(3,1fr)}.ogrid{grid-template-columns:1fr}}
+</style>
+
+<div class="app">
+
+<div class="hdr">
+  <div class="hdr-deco">🎒📚✏️🏫📐</div>
+  <h1>At School!<br><span>La Escuela y los Útiles Escolares</span></h1>
+  <div class="hdr-sub">📚 Para niños de 9-10 años · Nivel básico · 1 hora de clase</div>
+</div>
+
+<div class="nav">
+  <button class="nb c0 on" onclick="show('intro')">🏠 Inicio</button>
+  <button class="nb c1" onclick="show('lesson')">📖 Lección</button>
+  <button class="nb c2" onclick="show('vocab')">🔤 Vocabulario</button>
+  <button class="nb c3" onclick="show('g1')">🎮 Juego 1</button>
+  <button class="nb c4" onclick="show('g2')">🎴 Juego 2</button>
+  <button class="nb c5" onclick="show('g3')">🧩 Juego 3</button>
+  <button class="nb c6" onclick="show('g4')">✏️ Juego 4</button>
+  <button class="nb c7" onclick="show('g5')">🏆 Juego 5</button>
+</div>
+
+<div id="s-intro" class="sec on">
+  <div class="card">
+    <div class="ctitle" style="color:#3949AB;font-size:21px">👋 ¡Bienvenidos a la clase de hoy!</div>
+    <p style="font-size:14px;color:#444;margin-bottom:12px">Hoy aprenderemos las palabras en inglés para hablar sobre la <strong>escuela</strong> y los <strong>útiles escolares</strong>. ¡Al final del día vas a poder hablar sobre tu sala de clases en inglés!</p>
+    <div class="award" style="margin-bottom:12px">
+      <div style="font-size:48px;margin-bottom:6px">🎒📏📐✏️📚🖊️</div>
+      <div style="font-weight:900;font-size:17px;color:#3949AB">¿Sabes cómo se llaman estos objetos en inglés?</div>
+      <div style="font-size:13px;color:#666;margin-top:4px">¡Hoy lo descubrirás!</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ctitle" style="color:#E53935">🗓️ ¿Qué haremos hoy? (60 minutos)</div>
+    <div class="agitem"><div class="agtime">0–5 min</div><div class="agdesc">👋 Bienvenida y presentación del tema</div></div>
+    <div class="agitem"><div class="agtime">5–15 min</div><div class="agdesc">📖 Lección: vocabulario de la escuela con ejemplos</div></div>
+    <div class="agitem"><div class="agtime">15–25 min</div><div class="agdesc">🔤 Tarjetas de vocabulario con audio de pronunciación</div></div>
+    <div class="agitem"><div class="agtime">25–33 min</div><div class="agdesc">🎮 Juego 1: ¡Quiz de Objetos Escolares!</div></div>
+    <div class="agitem"><div class="agtime">33–41 min</div><div class="agdesc">🎴 Juego 2: Memory de Palabras</div></div>
+    <div class="agitem"><div class="agtime">41–48 min</div><div class="agdesc">🧩 Juego 3: Completa la Oración</div></div>
+    <div class="agitem"><div class="agtime">48–55 min</div><div class="agdesc">✏️ Juego 4: Escribe la Palabra</div></div>
+    <div class="agitem"><div class="agtime">55–60 min</div><div class="agdesc">🏆 Juego 5: ¡Gran Clasificador + Diploma!</div></div>
+    <div class="flx" style="margin-top:12px">
+      <button class="btn bpri" onclick="show('lesson')">¡Empezar la clase! 🚀</button>
+    </div>
+  </div>
+</div>
+
+<div id="s-lesson" class="sec">
+  <div class="shdr">📖 Lección: El vocabulario de la escuela en inglés</div>
+  <div class="card">
+    <div class="tbox">
+      <h3>🏫 ¿Cómo presentamos los objetos escolares en inglés?</h3>
+      <p style="font-size:13px;color:#333;margin-bottom:8px">Para decir que <em>tengo</em> algo, usamos <strong>"I have a…"</strong> o <strong>"This is a…"</strong> (Esto es un/una…).</p>
+      <div class="exrow"><div class="exem">📚</div><div class="exen">This is a book.</div><div class="exes">→ Esto es un libro.</div></div>
+      <div class="exrow"><div class="exem">✏️</div><div class="exen">I have a pencil.</div><div class="exes">→ Tengo un lápiz.</div></div>
+      <div class="exrow"><div class="exem">🎒</div><div class="exen">My backpack is blue.</div><div class="exes">→ Mi mochila es azul.</div></div>
+      <div class="tipbox">💡 <strong>¡Recuerda!</strong> "a" se usa antes de consonante (a book, a pencil) y "an" antes de vocal (an eraser, an apple).</div>
+    </div>
+    <div class="tbox">
+      <h3>❓ ¿Cómo preguntar qué es algo?</h3>
+      <div class="exrow"><div class="exen">What is this?</div><div class="exes">→ ¿Qué es esto?</div></div>
+      <div class="exrow"><div class="exen">It is a ruler.</div><div class="exes">→ Es una regla.</div></div>
+      <div class="exrow"><div class="exen">What color is it?</div><div class="exes">→ ¿De qué color es?</div></div>
+      <div class="exrow"><div class="exen">It is red.</div><div class="exes">→ Es rojo.</div></div>
+    </div>
+    <div class="tbox">
+      <h3>📂 Categorías de vocabulario que aprenderemos</h3>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-top:8px">
+        <div style="background:#E8EAF6;border-radius:9px;padding:9px;text-align:center"><div style="font-size:22px">🖊️</div><div style="font-weight:900;font-size:12px;color:#283593">Útiles de escritura</div><div style="font-size:11px;color:#3949AB">pencil, pen, marker…</div></div>
+        <div style="background:#E0F2F1;border-radius:9px;padding:9px;text-align:center"><div style="font-size:22px">📚</div><div style="font-weight:900;font-size:12px;color:#00695C">Libros y cuadernos</div><div style="font-size:11px;color:#00897B">book, notebook, textbook…</div></div>
+        <div style="background:#FFF3E0;border-radius:9px;padding:9px;text-align:center"><div style="font-size:22px">📐</div><div style="font-weight:900;font-size:12px;color:#E65100">Instrumentos</div><div style="font-size:11px;color:#FB8C00">ruler, scissors, compass…</div></div>
+        <div style="background:#F3E5F5;border-radius:9px;padding:9px;text-align:center"><div style="font-size:22px">🎒</div><div style="font-weight:900;font-size:12px;color:#6A1B9A">Accesorios</div><div style="font-size:11px;color:#8E24AA">backpack, eraser, glue…</div></div>
+        <div style="background:#E3F2FD;border-radius:9px;padding:9px;text-align:center"><div style="font-size:22px">🏫</div><div style="font-weight:900;font-size:12px;color:#0D47A1">Lugares de la escuela</div><div style="font-size:11px;color:#039BE5">classroom, library, gym…</div></div>
+        <div style="background:#E8F5E9;border-radius:9px;padding:9px;text-align:center"><div style="font-size:22px">👩‍🏫</div><div style="font-weight:900;font-size:12px;color:#1B5E20">Personas</div><div style="font-size:11px;color:#43A047">teacher, student, friend…</div></div>
+      </div>
+    </div>
+    <div class="tbox">
+      <h3>📝 Oraciones útiles para la clase</h3>
+      <table class="tbl">
+        <tr><th>Inglés 🇺🇸</th><th>Español 🇨🇱</th></tr>
+        <tr><td class="en">Open your book, please.</td><td class="es">Abre tu libro, por favor.</td></tr>
+        <tr><td class="en">Close your notebook.</td><td class="es">Cierra tu cuaderno.</td></tr>
+        <tr><td class="en">Take out your pencil.</td><td class="es">Saca tu lápiz.</td></tr>
+        <tr><td class="en">I need a ruler.</td><td class="es">Necesito una regla.</td></tr>
+        <tr><td class="en">Can I borrow a pen?</td><td class="es">¿Me prestas un bolígrafo?</td></tr>
+      </table>
+    </div>
+    <div class="flx"><button class="btn bgrn" onclick="show('vocab')">Ver vocabulario 🔤</button></div>
+  </div>
+</div>
+
+<div id="s-vocab" class="sec">
+  <div class="shdr">🔤 Vocabulario — ¡Toca cada tarjeta para escuchar!</div>
+  <div class="card">
+    <div class="ctitle" style="color:#3949AB">🖊️ Útiles de escritura <span style="font-size:13px;font-weight:600;color:#555">— Writing tools</span></div>
+    <div class="vgrid" id="vw"></div>
+  </div>
+  <div class="card">
+    <div class="ctitle" style="color:#00897B">📚 Libros y cuadernos <span style="font-size:13px;font-weight:600;color:#555">— Books & notebooks</span></div>
+    <div class="vgrid" id="vb"></div>
+  </div>
+  <div class="card">
+    <div class="ctitle" style="color:#FB8C00">📐 Instrumentos y accesorios <span style="font-size:13px;font-weight:600;color:#555">— Tools & accessories</span></div>
+    <div class="vgrid" id="vi"></div>
+  </div>
+  <div class="card">
+    <div class="ctitle" style="color:#039BE5">🏫 Lugares de la escuela <span style="font-size:13px;font-weight:600;color:#555">— School places</span></div>
+    <div class="vgrid" id="vp"></div>
+  </div>
+  <div class="card">
+    <div class="ctitle" style="color:#43A047">👩‍🏫 Personas y más <span style="font-size:13px;font-weight:600;color:#555">— People & more</span></div>
+    <div class="vgrid" id="vpe"></div>
+  </div>
+  <div class="flx"><button class="btn bpri" onclick="show('g1')">¡A jugar! 🎮</button></div>
+</div>
+
+<div id="s-g1" class="sec">
+  <div class="shdr">🎮 Juego 1: ¡Quiz de la Escuela!</div>
+  <div class="gbox">
+    <div class="gtitle" style="color:#3949AB">🏆 ¡Elige la respuesta correcta!</div>
+    <div class="ginst">📋 <strong>¿Cómo jugar?</strong> Mira el emoji e elige el nombre correcto en inglés. Tienes 3 vidas. ¡Cada acierto vale 10 puntos!</div>
+    <div class="sbar"><div class="slbl">⭐ Puntos:</div><div class="sval" id="g1s">0</div><div class="slbl" id="g1l">❤️❤️❤️</div><div class="slbl" id="g1n">1/12</div></div>
+    <div id="g1box">
+      <div class="qdsp"><span class="qem" id="g1em">📚</span><div class="qtxt" id="g1qt">¿Cómo se llama este objeto en inglés?</div></div>
+      <div class="ogrid" id="g1opts"></div>
+      <div class="fb" id="g1fb"></div>
+      <div class="flx" style="margin-top:8px"><button class="btn bpri" id="g1nb" style="display:none" onclick="g1nx()">Siguiente ➡️</button></div>
+    </div>
+    <div id="g1fin" style="display:none" class="award">
+      <div class="abounce">🏆</div>
+      <div style="font-size:21px;font-weight:900;color:#3949AB;margin-top:6px">¡Juego terminado!</div>
+      <div style="font-size:15px;font-weight:800;margin-top:4px">Puntos: <span id="g1fs" style="color:#3949AB"></span></div>
+      <div id="g1rk" style="font-size:13px;color:#555;margin-top:4px"></div>
+      <div class="flx"><button class="btn bgrn" onclick="ig1()">¡De nuevo! 🔄</button><button class="btn bpri" onclick="show('g2')">Juego 2 🎴</button></div>
+    </div>
+  </div>
+</div>
+
+<div id="s-g2" class="sec">
+  <div class="shdr">🎴 Juego 2: Memory de Palabras</div>
+  <div class="gbox">
+    <div class="gtitle" style="color:#8E24AA">🧠 ¡Encuentra los pares!</div>
+    <div class="ginst">📋 <strong>¿Cómo jugar?</strong> Haz clic en las tarjetas para voltearlas. Busca el par: el emoji y su nombre en inglés. ¡Sé el más rápido!</div>
+    <div class="sbar"><div class="slbl">✅ Pares:</div><div class="sval" id="g2p">0/9</div><div class="slbl">⏱️ Tiempo:</div><div class="sval" id="g2t">0s</div></div>
+    <div class="mgrid" id="g2grid"></div>
+    <div id="g2fin" style="display:none;margin-top:12px" class="award">
+      <div class="abounce">🌟</div>
+      <div style="font-size:20px;font-weight:900;color:#8E24AA">¡Todos los pares encontrados!</div>
+      <div style="font-size:14px;font-weight:800;margin-top:5px">Tiempo: <span id="g2ft" style="color:#3949AB"></span></div>
+      <div class="flx"><button class="btn bpur" onclick="ig2()">¡De nuevo! 🔄</button><button class="btn bpri" onclick="show('g3')">Juego 3 🧩</button></div>
+    </div>
+    <div class="flx" style="margin-top:10px"><button class="btn bpur" onclick="ig2()">🔀 Mezclar</button></div>
+  </div>
+</div>
+
+<div id="s-g3" class="sec">
+  <div class="shdr">🧩 Juego 3: Completa la Oración</div>
+  <div class="gbox">
+    <div class="gtitle" style="color:#039BE5">📝 ¡Elige la palabra que falta!</div>
+    <div class="ginst">📋 <strong>¿Cómo jugar?</strong> Lee la oración. Haz clic en la palabra correcta del banco de palabras para completar el espacio en blanco.</div>
+    <div class="sbar"><div class="slbl">⭐ Puntos:</div><div class="sval" id="g3s">0</div><div class="slbl" id="g3n">Oración 1/10</div></div>
+    <div id="g3box"></div>
+    <div class="flx"><button class="btn bgrn" id="g3chk" onclick="g3ch()" style="display:none">✅ Comprobar</button><button class="btn bpri" id="g3nx" onclick="g3next()" style="display:none">Siguiente ➡️</button></div>
+    <div class="fb" id="g3fb"></div>
+    <div id="g3fin" style="display:none;margin-top:12px" class="award">
+      <div class="abounce">🎉</div>
+      <div style="font-size:20px;font-weight:900;color:#039BE5">¡Oraciones completadas!</div>
+      <div style="font-size:14px;font-weight:800;margin-top:5px">Puntaje: <span id="g3fs" style="color:#3949AB"></span>/100</div>
+      <div class="flx"><button class="btn bgrn" onclick="ig3()">¡Intentar de nuevo! 🔄</button><button class="btn bpri" onclick="show('g4')">Juego 4 ✏️</button></div>
+    </div>
+  </div>
+</div>
+
+<div id="s-g4" class="sec">
+  <div class="shdr">✏️ Juego 4: ¡Escribe la Palabra!</div>
+  <div class="gbox">
+    <div class="gtitle" style="color:#FB8C00">🔡 ¡Escribe en inglés!</div>
+    <div class="ginst">📋 <strong>¿Cómo jugar?</strong> Mira el emoji y la pista en español. Escribe la palabra en inglés en el recuadro. ¡No uses tildes ni ñ!</div>
+    <div class="sbar"><div class="slbl">✅ Correctas:</div><div class="sval" id="g4s">0/14</div></div>
+    <div id="g4items" style="display:flex;flex-direction:column;gap:10px"></div>
+    <div class="flx" style="margin-top:12px"><button class="btn borg" onclick="g4chkall()">✅ Comprobar todo</button><button class="btn bpri" onclick="g4rst()">🔄 Reiniciar</button></div>
+    <div class="fb" id="g4fb" style="display:none;margin-top:8px"></div>
+    <div id="g4fin" style="display:none;margin-top:12px" class="award">
+      <div class="abounce">⭐</div>
+      <div style="font-size:20px;font-weight:900;color:#FB8C00">¡Ejercicio terminado!</div>
+      <div class="flx"><button class="btn borg" onclick="g4rst()">¡Intentar de nuevo! 🔄</button><button class="btn bpri" onclick="show('g5')">Juego Final 🏆</button></div>
+    </div>
+  </div>
+</div>
+
+<div id="s-g5" class="sec">
+  <div class="shdr">🏆 Juego 5: ¡El Gran Clasificador!</div>
+  <div class="gbox">
+    <div class="gtitle" style="color:#6D4C41">🗂️ ¡Clasifica las palabras!</div>
+    <div class="ginst">📋 <strong>¿Cómo jugar?</strong> Haz clic en una palabra del banco y luego en la categoría correcta. ¡Clasifica todo correctamente para ganar tu diploma!</div>
+    <div class="sbar"><div class="slbl">✅ Correctas:</div><div class="sval" id="g5s">0</div><div class="slbl">❌ Errores:</div><div class="sval" id="g5e">0</div></div>
+    <div class="sbank" id="g5bank"></div>
+    <div class="szones" id="g5zones"></div>
+    <div class="fb" id="g5fb" style="display:none;margin-top:8px"></div>
+    <div id="g5fin" style="display:none;margin-top:12px" class="award">
+      <div class="abounce">🎓</div>
+      <div style="font-size:22px;font-weight:900;color:#1a237e;margin-top:6px">¡CLASE COMPLETADA!</div>
+      <div style="font-size:52px;margin:8px 0">🏫🎒📚✏️⭐🎉</div>
+      <div style="font-size:15px;font-weight:800;color:#333;max-width:340px;margin:0 auto">¡Felicitaciones! Ahora conoces más de 35 palabras en inglés sobre la escuela.</div>
+      <div style="font-size:18px;font-weight:900;color:#3949AB;margin:10px 0;background:#E8EAF6;padding:10px;border-radius:10px">"Keep studying, you are amazing!" 🌟<br><span style="font-size:13px;font-weight:700;color:#555">¡Sigue estudiando, eres increíble!</span></div>
+      <div class="flx"><button class="btn bpri" onclick="ig5()">¡Jugar de nuevo! 🔄</button><button class="btn bgrn" onclick="show('intro')">🏠 Inicio</button></div>
+    </div>
+    <div class="flx" style="margin-top:10px"><button class="btn" style="background:#6D4C41;color:#fff" onclick="ig5()">🔀 Reiniciar</button></div>
+  </div>
+</div>
+
+</div>
+
+<script>
+const vdata={
+  w:[
+    {en:'pencil',es:'lápiz de grafito',em:'✏️',ph:'ˈpɛnsɪl',cl:'va'},
+    {en:'pen',es:'bolígrafo / pluma',em:'🖊️',ph:'pɛn',cl:'va'},
+    {en:'marker',es:'plumón / marcador',em:'🖌️',ph:'ˈmɑːrkər',cl:'va'},
+    {en:'crayon',es:'crayón / crayola',em:'🖍️',ph:'ˈkreɪɑːn',cl:'va'},
+    {en:'colored pencil',es:'lápiz de color',em:'🎨',ph:'ˈkʌlərd ˈpɛnsɪl',cl:'va'},
+    {en:'highlighter',es:'resaltador / destacador',em:'💛',ph:'ˈhaɪlaɪtər',cl:'va'},
+  ],
+  b:[
+    {en:'book',es:'libro',em:'📖',ph:'bʊk',cl:'vb'},
+    {en:'notebook',es:'cuaderno',em:'📓',ph:'ˈnoʊtbʊk',cl:'vb'},
+    {en:'textbook',es:'libro de texto',em:'📚',ph:'ˈtɛkstbʊk',cl:'vb'},
+    {en:'dictionary',es:'diccionario',em:'📘',ph:'ˈdɪkʃəˌnɛri',cl:'vb'},
+    {en:'folder',es:'carpeta / archivador',em:'📁',ph:'ˈfoʊldər',cl:'vb'},
+    {en:'sheet of paper',es:'hoja de papel',em:'📄',ph:'ʃiːt əv ˈpeɪpər',cl:'vb'},
+  ],
+  i:[
+    {en:'ruler',es:'regla',em:'📏',ph:'ˈruːlər',cl:'vd'},
+    {en:'scissors',es:'tijeras',em:'✂️',ph:'ˈsɪzərz',cl:'vd'},
+    {en:'eraser',es:'borrador / goma',em:'🧹',ph:'ɪˈreɪzər',cl:'vd'},
+    {en:'glue',es:'pegamento / cola',em:'🧴',ph:'ɡluː',cl:'vd'},
+    {en:'backpack',es:'mochila',em:'🎒',ph:'ˈbækpæk',cl:'vd'},
+    {en:'pencil case',es:'estuche / lapicera',em:'🗃️',ph:'ˈpɛnsɪl keɪs',cl:'vd'},
+    {en:'stapler',es:'engrapadora',em:'📎',ph:'ˈsteɪplər',cl:'vd'},
+    {en:'tape',es:'cinta adhesiva / scotch',em:'🧷',ph:'teɪp',cl:'vd'},
+  ],
+  p:[
+    {en:'classroom',es:'sala de clases / aula',em:'🏫',ph:'ˈklæsruːm',cl:'ve'},
+    {en:'library',es:'biblioteca',em:'📚',ph:'ˈlaɪbrɛri',cl:'ve'},
+    {en:'gym',es:'gimnasio',em:'🏋️',ph:'dʒɪm',cl:'ve'},
+    {en:'cafeteria',es:'comedor / casino',em:'🍽️',ph:'ˌkæfɪˈtɪriə',cl:'ve'},
+    {en:'playground',es:'patio de recreo',em:'🛝',ph:'ˈpleɪɡraʊnd',cl:'ve'},
+    {en:'bathroom',es:'baño',em:'🚻',ph:'ˈbæθruːm',cl:'ve'},
+    {en:'office',es:'oficina de dirección',em:'🏢',ph:'ˈɔːfɪs',cl:'ve'},
+  ],
+  pe:[
+    {en:'teacher',es:'profesor/a / maestro/a',em:'👩‍🏫',ph:'ˈtiːtʃər',cl:'vf'},
+    {en:'student',es:'estudiante / alumno/a',em:'🧑‍🎓',ph:'ˈstuːdənt',cl:'vf'},
+    {en:'principal',es:'director/a del colegio',em:'👔',ph:'ˈprɪnsɪpəl',cl:'vf'},
+    {en:'friend',es:'amigo/a',em:'🤝',ph:'frɛnd',cl:'vf'},
+    {en:'desk',es:'escritorio / pupitre',em:'🪑',ph:'dɛsk',cl:'vf'},
+    {en:'blackboard',es:'pizarrón / pizarra',em:'⬛',ph:'ˈblækbɔːrd',cl:'vf'},
+    {en:'clock',es:'reloj de pared',em:'🕐',ph:'klɑːk',cl:'vf'},
+  ]
+};
+
+const allWords=[...vdata.w,...vdata.b,...vdata.i,...vdata.p,...vdata.pe];
+
+function spk(t){if(!('speechSynthesis' in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=0.82;u.pitch=1.05;window.speechSynthesis.speak(u);}
+
+function show(id){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  const s=document.getElementById('s-'+id);if(s)s.classList.add('on');
+  const map={intro:0,lesson:1,vocab:2,g1:3,g2:4,g3:5,g4:6,g5:7};
+  const i=map[id];if(i!==undefined){const bs=document.querySelectorAll('.nb');if(bs[i])bs[i].classList.add('on');}
+  if(id==='vocab')bvoc();
+  if(id==='g1')ig1();
+  if(id==='g2')ig2();
+  if(id==='g3')ig3();
+  if(id==='g4')ig4();
+  if(id==='g5')ig5();
+  window.scrollTo(0,0);
+}
+
+function bvoc(){
+  const m={w:'vw',b:'vb',i:'vi',p:'vp',pe:'vpe'};
+  Object.entries(m).forEach(([key,elid])=>{
+    const el=document.getElementById(elid);if(!el)return;el.innerHTML='';
+    vdata[key].forEach(w=>{
+      const d=document.createElement('div');
+      d.className='vc '+w.cl;
+      d.innerHTML=`<span class="em">${w.em}</span><div class="we">${w.en}</div><div class="ws">${w.es}</div><div class="ph">/${w.ph}/</div><button class="spk" title="Escuchar">🔊</button>`;
+      d.querySelector('.spk').addEventListener('click',e=>{e.stopPropagation();spk(w.en);});
+      d.addEventListener('click',()=>spk(w.en));
+      el.appendChild(d);
+    });
+  });
+}
+
+const g1q=[
+  {em:'📚',ans:'book',opts:['book','ruler','pencil','eraser'],es:'libro'},
+  {em:'✏️',ans:'pencil',opts:['pen','pencil','crayon','marker'],es:'lápiz'},
+  {em:'📏',ans:'ruler',opts:['scissors','tape','ruler','glue'],es:'regla'},
+  {em:'🎒',ans:'backpack',opts:['folder','backpack','notebook','desk'],es:'mochila'},
+  {em:'✂️',ans:'scissors',opts:['stapler','tape','ruler','scissors'],es:'tijeras'},
+  {em:'🧴',ans:'glue',opts:['tape','marker','glue','pen'],es:'pegamento'},
+  {em:'📓',ans:'notebook',opts:['textbook','notebook','dictionary','folder'],es:'cuaderno'},
+  {em:'🏫',ans:'classroom',opts:['library','gym','classroom','office'],es:'sala de clases'},
+  {em:'👩‍🏫',ans:'teacher',opts:['student','principal','teacher','friend'],es:'profesora'},
+  {em:'⬛',ans:'blackboard',opts:['desk','clock','blackboard','door'],es:'pizarrón'},
+  {em:'🖌️',ans:'marker',opts:['crayon','pen','highlighter','marker'],es:'plumón'},
+  {em:'🛝',ans:'playground',opts:['cafeteria','library','bathroom','playground'],es:'patio de recreo'},
+];
+let g1i=0,g1sc=0,g1lv=3,g1an=false;
+function ig1(){g1i=0;g1sc=0;g1lv=3;g1an=false;document.getElementById('g1s').textContent='0';document.getElementById('g1fin').style.display='none';document.getElementById('g1box').style.display='block';rg1();}
+function rg1(){
+  if(g1i>=g1q.length){fg1();return;}
+  const q=g1q[g1i];
+  document.getElementById('g1em').textContent=q.em;
+  document.getElementById('g1n').textContent=(g1i+1)+'/'+g1q.length;
+  document.getElementById('g1l').textContent='❤️'.repeat(g1lv)+'🖤'.repeat(3-g1lv);
+  document.getElementById('g1fb').className='fb';
+  document.getElementById('g1nb').style.display='none';g1an=false;
+  const opts=document.getElementById('g1opts');
+  opts.innerHTML='';
+  [...q.opts].sort(()=>Math.random()-.5).forEach(o=>{
+    const b=document.createElement('button');b.className='obtn';b.textContent=o;
+    b.onclick=()=>ans1(o,q.ans,b,q.es);opts.appendChild(b);
+  });
+}
+function ans1(ch,cor,btn,es){
+  if(g1an)return;g1an=true;
+  document.querySelectorAll('#g1opts .obtn').forEach(b=>b.disabled=true);
+  const fb=document.getElementById('g1fb');
+  if(ch===cor){btn.classList.add('ok');g1sc+=10;document.getElementById('g1s').textContent=g1sc;fb.textContent='✅ ¡Correcto! "'+cor+'" = '+es;fb.className='fb ok on';spk(cor);}
+  else{btn.classList.add('no');document.querySelectorAll('#g1opts .obtn').forEach(b=>{if(b.textContent===cor)b.classList.add('ok');});g1lv--;document.getElementById('g1l').textContent='❤️'.repeat(Math.max(0,g1lv))+'🖤'.repeat(3-Math.max(0,g1lv));fb.textContent='❌ La respuesta es "'+cor+'" ('+es+')';fb.className='fb no on';}
+  document.getElementById('g1nb').style.display='inline-block';
+  if(g1lv<=0)setTimeout(fg1,1100);
+}
+function g1nx(){g1i++;rg1();}
+function fg1(){document.getElementById('g1box').style.display='none';document.getElementById('g1fin').style.display='block';document.getElementById('g1fs').textContent=g1sc;const r=[{m:110,t:'🏆 ¡Eres un experto! ¡Increíble!'},{m:80,t:'🌟 ¡Muy bien! ¡Sigue así!'},{m:50,t:'👍 ¡Bien hecho! Practica un poco más.'},{m:0,t:'💪 ¡No te rindas! Repasa el vocabulario.'}];document.getElementById('g1rk').textContent=r.find(x=>g1sc>=x.m).t;}
+
+const g2pairs=[
+  {em:'✏️',w:'pencil',lb:'lápiz'},{em:'📚',w:'book',lb:'libro'},
+  {em:'📏',w:'ruler',lb:'regla'},{em:'🎒',w:'backpack',lb:'mochila'},
+  {em:'✂️',w:'scissors',lb:'tijeras'},{em:'📓',w:'notebook',lb:'cuaderno'},
+  {em:'🏫',w:'classroom',lb:'aula'},{em:'👩‍🏫',w:'teacher',lb:'profesora'},
+  {em:'⬛',w:'blackboard',lb:'pizarrón'},
+];
+let g2fl=[],g2mt=[],g2tm=null,g2sec=0,g2lk=false,g2pf=0;
+function ig2(){
+  clearInterval(g2tm);g2fl=[];g2mt=[];g2sec=0;g2lk=false;g2pf=0;
+  document.getElementById('g2p').textContent='0/9';document.getElementById('g2t').textContent='0s';document.getElementById('g2fin').style.display='none';
+  const cards=[];
+  g2pairs.forEach((p,i)=>{cards.push({id:i,tp:'em',v:p.em,pr:i,lb:p.w});cards.push({id:i+100,tp:'w',v:p.w,pr:i,lb:p.lb});});
+  cards.sort(()=>Math.random()-.5);
+  const gr=document.getElementById('g2grid');gr.innerHTML='';
+  cards.forEach(c=>{
+    const d=document.createElement('div');d.className='mc';d.dataset.pr=c.pr;d.dataset.id=c.id;d.dataset.tp=c.tp;
+    d.innerHTML=`<div class="mf">❓</div><div class="mb"><div class="mbe">${c.tp==='em'?c.v:'🔤'}</div><div class="mbw">${c.tp==='w'?c.v:c.lb}</div></div>`;
+    d.addEventListener('click',()=>g2fl2(d,c));gr.appendChild(d);
+  });
+  g2tm=setInterval(()=>{g2sec++;document.getElementById('g2t').textContent=g2sec+'s';},1000);
+}
+function g2fl2(el,c){
+  if(g2lk||el.classList.contains('fl')||el.classList.contains('mt'))return;
+  el.classList.add('fl');g2fl.push({el,c});if(c.tp==='w')spk(c.v);
+  if(g2fl.length===2){g2lk=true;const[a,b]=g2fl;
+    if(a.c.pr===b.c.pr&&a.c.id!==b.c.id){a.el.classList.add('mt');b.el.classList.add('mt');g2pf++;document.getElementById('g2p').textContent=g2pf+'/9';g2fl=[];g2lk=false;if(g2pf===9){clearInterval(g2tm);document.getElementById('g2fin').style.display='block';document.getElementById('g2ft').textContent=g2sec+'s';}}
+    else{setTimeout(()=>{a.el.classList.remove('fl');b.el.classList.remove('fl');g2fl=[];g2lk=false;},850);}
+  }
+}
+
+const g3sents=[
+  {bef:'I write with a',aft:'.',ans:'pencil',opts:['pencil','ruler','book','desk'],hint:'Escribo con un... ✏️',em:'✏️'},
+  {bef:'I carry my books in my',aft:'.',ans:'backpack',opts:['backpack','notebook','folder','desk'],hint:'Cargo mis libros en mi... 🎒',em:'🎒'},
+  {bef:'The',aft:'is on the wall.',ans:'clock',opts:['ruler','clock','blackboard','tape'],hint:'El ___ está en la pared. 🕐',em:'🕐'},
+  {bef:'I cut paper with',aft:'.',ans:'scissors',opts:['glue','tape','scissors','stapler'],hint:'Corto papel con... ✂️',em:'✂️'},
+  {bef:'We read books in the',aft:'.',ans:'library',opts:['gym','library','cafeteria','bathroom'],hint:'Leemos libros en la... 📚',em:'📚'},
+  {bef:'My',aft:'teaches math.',ans:'teacher',opts:['student','friend','principal','teacher'],hint:'Mi ___ enseña matemáticas. 👩‍🏫',em:'👩‍🏫'},
+  {bef:'I write on the',aft:'.',ans:'blackboard',opts:['desk','notebook','blackboard','folder'],hint:'Escribo en el... ⬛',em:'⬛'},
+  {bef:'I use a',aft:'to measure.',ans:'ruler',opts:['pencil','eraser','ruler','glue'],hint:'Uso una ___ para medir. 📏',em:'📏'},
+  {bef:'We play soccer on the',aft:'.',ans:'playground',opts:['gym','playground','library','classroom'],hint:'Jugamos fútbol en el... 🛝',em:'🛝'},
+  {bef:'I put my books in my',aft:'.',ans:'folder',opts:['backpack','folder','pencil case','notebook'],hint:'Pongo mis papeles en mi... 📁',em:'📁'},
+];
+let g3i=0,g3sc=0,g3sel=null;
+function ig3(){g3i=0;g3sc=0;g3sel=null;document.getElementById('g3s').textContent='0';document.getElementById('g3fin').style.display='none';document.getElementById('g3box').style.display='block';rg3();}
+function rg3(){
+  if(g3i>=g3sents.length){document.getElementById('g3fin').style.display='block';document.getElementById('g3box').style.display='none';document.getElementById('g3fs').textContent=g3sc;return;}
+  const s=g3sents[g3i];document.getElementById('g3n').textContent='Oración '+(g3i+1)+'/'+g3sents.length;document.getElementById('g3fb').className='fb';document.getElementById('g3chk').style.display='none';document.getElementById('g3nx').style.display='none';g3sel=null;
+  const sh=[...s.opts].sort(()=>Math.random()-.5);
+  document.getElementById('g3box').innerHTML=`<div class="qdsp"><span class="qem">${s.em}</span><div class="qtxt" style="font-size:13px;color:#555;margin-bottom:5px">💡 Pista: ${s.hint}</div><div style="font-size:15px;font-weight:900;color:#1a237e;line-height:2">${s.bef} <span id="g3slot" class="slot">________</span> ${s.aft}</div></div><div class="wbank" id="g3bank"></div>`;
+  const bk=document.getElementById('g3bank');
+  sh.forEach(o=>{const ch=document.createElement('button');ch.className='wchip';ch.textContent=o;ch.dataset.w=o;ch.addEventListener('click',()=>{document.querySelectorAll('#g3bank .wchip').forEach(x=>x.style.outline='none');ch.style.outline='3px solid #FFD600';document.getElementById('g3slot').textContent=o;document.getElementById('g3slot').classList.add('fl');g3sel=o;document.getElementById('g3chk').style.display='inline-block';spk(o);});bk.appendChild(ch);});
+}
+function g3ch(){
+  if(!g3sel)return;const s=g3sents[g3i];const fb=document.getElementById('g3fb');
+  if(g3sel===s.ans){g3sc+=10;document.getElementById('g3s').textContent=g3sc;fb.textContent='✅ ¡Correcto! "'+s.ans+'" es la respuesta.';fb.className='fb ok on';spk(s.ans);}
+  else{fb.textContent='❌ La respuesta correcta es "'+s.ans+'".';fb.className='fb no on';}
+  document.getElementById('g3chk').style.display='none';document.getElementById('g3nx').style.display='inline-block';document.querySelectorAll('#g3bank .wchip').forEach(x=>x.disabled=true);
+}
+function g3next(){g3i++;rg3();}
+
+const g4items=[
+  {em:'✏️',hint:'lápiz de grafito',ans:'pencil'},
+  {em:'📚',hint:'libro de texto',ans:'book'},
+  {em:'📏',hint:'regla (para medir)',ans:'ruler'},
+  {em:'🎒',hint:'mochila escolar',ans:'backpack'},
+  {em:'✂️',hint:'tijeras',ans:'scissors'},
+  {em:'📓',hint:'cuaderno de notas',ans:'notebook'},
+  {em:'🏫',hint:'sala de clases / aula',ans:'classroom'},
+  {em:'👩‍🏫',hint:'profesor / maestra',ans:'teacher'},
+  {em:'🧴',hint:'pegamento / cola',ans:'glue'},
+  {em:'⬛',hint:'pizarrón / pizarra',ans:'blackboard'},
+  {em:'📁',hint:'carpeta / archivador',ans:'folder'},
+  {em:'🛝',hint:'patio de recreo',ans:'playground'},
+  {em:'🖌️',hint:'plumón / marcador',ans:'marker'},
+  {em:'📚',hint:'biblioteca',ans:'library'},
+];
+function ig4(){document.getElementById('g4s').textContent='0/14';document.getElementById('g4fb').style.display='none';document.getElementById('g4fin').style.display='none';bg4();}
+function bg4(){
+  const area=document.getElementById('g4items');area.innerHTML='';
+  g4items.forEach((item,i)=>{
+    const row=document.createElement('div');row.className='fbrow';
+    row.innerHTML=`<div class="fbem">${item.em}</div><div class="fbhint">= ${item.hint}</div><input class="fbinp" id="g4i${i}" placeholder="escribe aquí..." data-ans="${item.ans}" autocomplete="off" autocorrect="off" spellcheck="false">`;
+    row.querySelector('input').addEventListener('keydown',e=>{if(e.key==='Enter')g4chkall();});
+    area.appendChild(row);
+  });
+}
+function g4chkall(){let c=0;g4items.forEach((_,i)=>{const inp=document.getElementById('g4i'+i);const v=(inp.value||'').trim().toLowerCase();inp.classList.remove('ok','no');if(v===inp.dataset.ans){inp.classList.add('ok');c++;}else if(v!=='')inp.classList.add('no');});document.getElementById('g4s').textContent=c+'/14';const fb=document.getElementById('g4fb');fb.style.display='block';if(c===14){fb.textContent='🏆 ¡Perfecto! ¡Todas correctas!';fb.className='fb ok on';document.getElementById('g4fin').style.display='block';}else{fb.textContent='✅ '+c+' de 14 correctas. ¡Revisa las rojas!';fb.className='fb on';fb.style.background='#FFF9C4';fb.style.color='#6D4C41';}}
+function g4rst(){document.querySelectorAll('.fbinp').forEach(i=>{i.value='';i.classList.remove('ok','no');});document.getElementById('g4fb').style.display='none';document.getElementById('g4fin').style.display='none';document.getElementById('g4s').textContent='0/14';}
+
+const g5cats=[
+  {id:'ut',lbl:'🖊️ Útiles de escritura',col:'#3949AB',words:['pencil','pen','marker','crayon','highlighter','colored pencil']},
+  {id:'bk',lbl:'📚 Libros y cuadernos',col:'#00897B',words:['book','notebook','textbook','dictionary','folder','sheet of paper']},
+  {id:'ac',lbl:'📐 Instrumentos y accesorios',col:'#FB8C00',words:['ruler','scissors','eraser','glue','backpack','stapler']},
+  {id:'pl',lbl:'🏫 Lugares y personas',col:'#8E24AA',words:['classroom','library','gym','teacher','student','playground']},
+];
+let g5sel=null,g5placed={},g5sc2=0,g5er=0;
+function ig5(){g5sel=null;g5placed={};g5sc2=0;g5er=0;document.getElementById('g5s').textContent='0';document.getElementById('g5e').textContent='0';document.getElementById('g5fb').style.display='none';document.getElementById('g5fin').style.display='none';bg5();}
+function bg5(){
+  const all=g5cats.flatMap(c=>c.words).sort(()=>Math.random()-.5);
+  const bk=document.getElementById('g5bank');bk.innerHTML='';
+  all.forEach(w=>{const ch=document.createElement('div');ch.className='schip';ch.style.background=g5cats.find(c=>c.words.includes(w)).col;ch.textContent=w;ch.id='g5c-'+w.replace(/ /g,'_');ch.addEventListener('click',()=>{document.querySelectorAll('.schip').forEach(x=>x.classList.remove('sel'));if(g5sel===w){g5sel=null;return;}g5sel=w;ch.classList.add('sel');spk(w);});bk.appendChild(ch);});
+  const zn=document.getElementById('g5zones');zn.innerHTML='';
+  g5cats.forEach(cat=>{const z=document.createElement('div');z.className='sz';z.id='g5z-'+cat.id;z.innerHTML=`<h4 style="color:${cat.col}">${cat.lbl}</h4><div class="szitems" id="g5it-${cat.id}"></div>`;z.addEventListener('click',()=>g5drop(cat));zn.appendChild(z);});
+}
+function g5drop(cat){
+  if(!g5sel)return;const w=g5sel;const cc=g5cats.find(c=>c.words.includes(w));const ch=document.getElementById('g5c-'+w.replace(/ /g,'_'));g5sel=null;document.querySelectorAll('.schip').forEach(x=>x.classList.remove('sel'));
+  if(g5placed[w])return;const ok=cc&&cc.id===cat.id;
+  if(ok){g5sc2++;g5placed[w]=true;document.getElementById('g5s').textContent=g5sc2;if(ch){ch.style.opacity='.4';ch.style.pointerEvents='none';}const pl=document.createElement('div');pl.style.cssText='background:'+cat.col+';color:#fff;border-radius:6px;padding:4px 9px;font-size:12px;font-weight:900;';pl.textContent=w;document.getElementById('g5it-'+cat.id).appendChild(pl);const fb=document.getElementById('g5fb');fb.textContent='✅ ¡Correcto! "'+w+'" va en '+cat.lbl;fb.className='fb ok on';fb.style.display='block';spk(w);const total=g5cats.reduce((a,c)=>a+c.words.length,0);if(g5sc2===total)setTimeout(()=>{document.getElementById('g5fin').style.display='block';},700);}
+  else{g5er++;document.getElementById('g5e').textContent=g5er;const fb=document.getElementById('g5fb');fb.textContent='❌ "'+w+'" no va ahí. ¡Intenta otra categoría!';fb.className='fb no on';fb.style.display='block';}
+  setTimeout(()=>{document.getElementById('g5fb').style.display='none';},1800);
+}
+
+window.addEventListener('load',()=>{bvoc();ig1();ig2();ig3();ig4();ig5();});
+</script>
